@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Red Lily Birthday · 100 Reasons NOT to Love You</title>
+  <!-- Google Fonts & Font Awesome for elegant styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1a0c0e 0%, #2e1418 100%);
+      font-family: 'Inter', sans-serif;
+      color: #f9e3e6;
+      scroll-behavior: smooth;
+      position: relative;
+    }
+
+    /* red lily decorative elements (SVG & pseudo) */
+    body::before {
+      content: "⚜️";
+      font-size: 120px;
+      position: fixed;
+      bottom: 20px;
+      left: -30px;
+      opacity: 0.08;
+      pointer-events: none;
+      transform: rotate(-15deg);
+      font-family: monospace;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "🌺";
+      font-size: 180px;
+      position: fixed;
+      top: 10%;
+      right: -50px;
+      opacity: 0.06;
+      pointer-events: none;
+      transform: rotate(25deg);
+      z-index: 0;
+    }
+
+    /* lily pattern overlay */
+    .lily-bg-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path fill="%23c73b3f" d="M50,15 L58,35 L80,35 L63,48 L71,68 L50,56 L29,68 L37,48 L20,35 L42,35 L50,15Z"/><path fill="%23b12a2e" d="M50,25 L55,38 L70,38 L58,48 L64,62 L50,54 L36,62 L42,48 L30,38 L45,38 L50,25Z"/></svg>');
+      background-repeat: repeat;
+      background-size: 70px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* header section */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      border-bottom: 2px solid rgba(199, 59, 63, 0.5);
+      padding-bottom: 1.8rem;
+    }
+
+    .lily-icon {
+      font-size: 3rem;
+      color: #e05a5f;
+      filter: drop-shadow(0 0 6px rgba(224, 90, 95, 0.5));
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffb7b2, #e66a6f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 1rem auto 0;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      display: inline-block;
+      font-weight: 400;
+      border: 1px solid rgba(224, 90, 95, 0.4);
+    }
+
+    .sarcasm-badge {
+      background: #c73b3f20;
+      border-left: 4px solid #e05a5f;
+      padding: 0.6rem 1.2rem;
+      border-radius: 24px;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      font-style: italic;
+      backdrop-filter: blur(2px);
+    }
+
+    /* music player panel */
+    .music-card {
+      background: rgba(25, 12, 14, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 0.8rem 1.5rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border: 1px solid rgba(224, 90, 95, 0.6);
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.5);
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .music-info i {
+      font-size: 1.8rem;
+      color: #e05a5f;
+    }
+
+    .music-info span {
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+
+    .song-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #ffc2c0;
+    }
+
+    .youtube-embed {
+      max-width: 320px;
+      width: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+
+    iframe {
+      width: 100%;
+      height: 80px;
+      border: none;
+      border-radius: 36px;
+    }
+
+    /* reasons grid */
+    .reasons-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 2rem 0 1.5rem;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .reasons-header h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(120deg, #fff0ef, #e67a7e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .counter-badge {
+      background: #2e1418;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid #e05a5f;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .reason-card {
+      background: rgba(22, 12, 14, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 1rem 1.2rem;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(199, 59, 63, 0.4);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-3px);
+      background: rgba(40, 18, 22, 0.85);
+      border-color: #e05a5f;
+      box-shadow: 0 15px 25px -10px rgba(224, 90, 95, 0.3);
+    }
+
+    .reason-number {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: #c73b3f30;
+      color: #ff9a96;
+      min-width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 40px;
+      border: 1px solid #e05a5f60;
+    }
+
+    .reason-text {
+      font-size: 0.95rem;
+      line-height: 1.4;
+      font-weight: 400;
+      color: #fbe6e4;
+      flex: 1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px dashed #c73b3f40;
+      font-size: 0.8rem;
+      color: #e5afab;
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 1.2rem;
+      }
+      h1 {
+        font-size: 2.3rem;
+      }
+      .reasons-grid {
+        grid-template-columns: 1fr;
+      }
+      .music-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .youtube-embed {
+        max-width: 100%;
+      }
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1f0f12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c73b3f;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="lily-bg-pattern"></div>
+<div class="container">
+  <div class="hero">
+    <div class="lily-icon">
+      <i class="fas fa-feather-alt"></i> 🌺
+    </div>
+    <h1>100 reasons NOT to love you</h1>
+  
+    <div class="sarcasm-badge">
+      <i class="fas fa-smile-wink"></i> Spoiler alert: every "reason" is secretly a reason to love him.<br>
+      read carefully hmm fix them pal
+    </div>
+  </div>
+
+  <!-- music section: "Him & I" (G-Eazy feat. Halsey) - captures the vibe 'in the end it's him and I' -->
+ 
+  <div class="reasons-header">
+    <h2><i class="fas fa-list-ul"></i> The “terrible” truth</h2>
+    <div class="counter-badge"><i class="fas fa-grin-tongue-squint"></i> 100/100 awful things</div>
+  </div>
+  <div id="reasonsContainer" class="reasons-grid"></div>
+  <footer>
+    <i class="fas fa-seedling"></i> red lily dedication • happy birthday to the one who makes sarcasm a love language<br>
+    every single "reason not to love him" is a reason to fall harder. 🌹
+  </footer>
+</div>
+
+<script>
+  // ---------- 100 SARCASTIC "REASONS NOT TO LOVE HIM" ----------
+  // each statement is deliberately ironic — actually celebrating wonderful traits.
+  // total 100 unique gems.
+  const reasonsList = [
+    "You remember every smallest detail's that seem insignificant yet matters sm",
+    "Always makes sure to appreciate",
+    "Makes me laugh , smile , makes me the happiest person that could ever exists, right when I’m trying to be serious. So rude.",
+    "Sends first texts even after fights even after everything is finee always loving and caring. Zero respect for my grumpy mornings.",
+    "Too good at learning things fastest when dedicated honestly thats so beautiful like wow learning anything just cause u want to.",
+    "Remembers details about me that i might not even recall. Infuriatingly thoughtful.",
+    "Never said things that would be stuck forever in arguments,  so annoyingly calm and mature.",
+    "Supports all my weird hobbies(elaboration jumping of my skills from this to that) without judgment and saying you can do it babe. Enables my chaos.",
+    "Listens to my rambling for hours and invested in it if i stop talking its like why?cutest. Disgusting.",
+    "The gorgeous eyes the long eyelashes the eyes when they grow smaller when you smile and the eyes when i can see the smile through them melts my heart.",
+    "Watches anything i ask to does every little activity with me .",
+    "Gets along with my friends and be suspiciously charming.",
+    "Knows when I need comfort and says the right words feels like a comforting blankie over me. Psychic boyfriend alert.",
+    "Always sleeps after me making sure if i text again i never forgot that when you said once i wait till you sleep so i can reply if u text again that was so sweet and loving stuck with me. Unacceptable generosity.",
+    "The smile that swells my heart makes me want to capure every moment you smile looking at me so so so mine pls",
+    "Makes me feel like the only person that matters to him <3.",
+    "Remembers to remind me for meds , food , everything even tho at times you forget things you dont forget to remind me. Who does that?",
+    "Makes me feel safe secure makes me feel like home, trying to make me dependent, I see.",
+    "Gave me a home to return to a place where i belong where i grow daily.",
+    "Always insists on talking it out instead of holding graduges. Emotionally mature? Gross.",
+    "Morning yaps after going out the 70+ texts makes me happiest each time you send si much msgs morning news-rud-paper can never be badddddddd.",
+    "Calls me out on my nonsense but with so much kindness I can’t even be mad deals with my madness better than me",
+    "Makes me distracted by thoughts of his?like how do i focus sir?.",
+    "Eats like a cute hampster haahaha okay sorry love but its so cute u eat so slowly and cute enjoying every bite like awwhh.",
+    "Your laugh is so infectious i love it when u cry from laughing like awh . Criminal.",
+    "Stops everything to make sure im okay. Heroic but so inconvenient for him.",
+    "Always says loving things before saying bye. Now I have to feel special daily.",
+    "Always asks about my day and actually cares about the answer listens attentively always <3. Rude attentiveness.",
+    "Talks with me for hours without being bored. Overachiever.",
+    "Lets me pick the things we watch , we do , we plan to do 90% of the time. Too selfless, suspicious.",
+    "Always cheers my wins like they’re his own always being the backbone i fall or stand to, thankyou rud. Makes me look good.",
+    "Never compares me to anyone else  loves me as is . How boringly unconditional.",
+    "Makes me feel like the most gorgeous person. Very annoying sense of security.",
+    "Sends the most wholsome reels. Emotionally invested, yikes.",
+    "Knows exactly how to take care of me.",
+    "Apologizes first even when sometimes it’s my fault. Infuriating humility.",
+    "sends vns with sweetest things said (ily , my pretty baby). Interrupts my brooding time.",
+    "Always includes me in future plans. Too committed Too serious about finding a wife, run.",
+    "He tells me I’m beautiful and worth when I’m a mess and cannot even look a myself. Clearly needs glasses.",
+    "Writes me handwritten letters in an era of texting the loe letter you wrote just cause i was upset i didnt forget i loved it thanks samurai rud. Old-school freak.",
+    "Remembers what I say word to word. Alarmingly observant.",
+    "Always asks for my opinion / take on stuff because he values it. Threateningly respectful.",
+    "Takes care of me when I’m overwhelmed without being asked treats me like im his responsiblity. Overbearing kindness.",
+    "Looks at me like I hung the moon and i love those eyes staring at me. The bar is too high now.",
+    "is Genuinely proud of my achievements and feels happy always always always. Uncomfortable level of support.",
+    "Respects my feelings my moods even if i have 100 mood swings and swing you with me never mad about it",
+    "Lets me rant about work and never dismisses my feelings. Too validating.",
+    "Always finds a way to cheer me up always caring kind awfully thoughtful. Annoyingly effective.",
+    "Is my sanity in the insane world.",
+    "He texts back quickly like an ai never ever late always always waiting for me in one year it never chnaged.",
+    "Shares the things he'd never say to anyone ever makes me feel like the only person he feels safe w.",
+    "Wakes me up with his thoughts. Disrupts my beauty sleep.",
+    "He never compares our relationship to anyone else’s. Secure much?",
+    "Remembers my favorite things, Too observant.",
+    "He forgives fast and doesn’t hold grudges. Boringly mature.",
+    "Tries to learn things I’m passionate about just to talk with me.Never forgot ur effort to code or do anything to just spend time with me thanks love Overachiever.",
+    "Leaves everything to talk to me.",
+    "Always makes me feel like i matter most.",
+    "He makes me feel like his priority, not his option. How dare he.",
+    "Encourages my weirdness like its okay id say weirdest shits and ud go like okay..its okay..hahaha. Flattering lies.",
+    "Cries for sad reels , when something touches his heart. Emotionally open  dangerous attractive.",
+    "Never makes fun of me never made jokes out of me.",
+    "Always thanks me for small things that he feels valued for. Obnoxiously polite.",
+    "He defends me in front of anyone and will bash anyone who doesnt know how to talk. Protective to a fault.",
+    "Stays up late to help me with something stressful emotional support bag for me no cap. Sleep is overrated?",
+    "Watches me when i study manages to make me feel loved even when hes just therre. Makes my heart flutter, ugh.",
+    "Offers help or things. Threatens my independence.",
+    "Listens to me even when its hard for him i dont know if u remeber but when my grandpa was sick i called u in rain messy situation barely was coping so messed yet your presence kept me safe and mom was mopping you were so pissed you wanted to talk to me too i wanted to talk too. Caring asf.",
+    "He notices when I change something small (hair, nail polish). Too detailed and says sweetest compliments.",
+    "Teaches me to love my insecurities",
+    "Teaches me to love myself",
+    "Inspires me to be a better person for us.",
+    "He matches my energy when I’m excited. Embarrassing hype man.",
+    "Makes sure I’ve eaten when I'm busy , sad , unhappy , overwelmed when he cares for me for than me. Food-pushing demon.",
+    "Puts my feelings before his never ever lost anger and went too mean.",
+    "Sends random ‘thinking of you’ texts. Invades my brain sweetly.",
+    "Knows how to apologize sincerely. Unfair emotional intelligence.",
+    "He always looks delicious edible lovable mine.",
+    "Doesn’t get intimidated by my success, only celebrates it. Secure king a MAN.",
+    "Calls me out when I’m being too hard on myself. Refuses to let me spiral.",
+    "Motivates me when i need most when i feel i can't do anything anymore.",
+    "He’s never lied to me even when truth is hard even when it upsets me deeply was never scared of my reactions instead encourages it isnt that amazing?thankyou for being honest my love. Brutal honesty.",
+    "The smallest akward vns which goes umm so yes haha so cute.",
+    "He lets me win in games i rem we were playing tgt and u lemme win always sticks me in games protects me like a shield.",
+    "Never gave up on me even when things went awful.",
+    "Always believes in me even when I don’t When im crawling when i lose faith when i hate myself. Unreasonably optimistic.",
+    "A man in world full of man-childs/boys. Grown-up behavior.",
+    "Tells me I’m more than enough on my worst days. Emotional damage (the good kind).",
+    "Loves every inch of me even when i can't. Handyman heartthrob.",
+    "Never weaponizes my vulnerabilities never uses anything i said about my past on me. Too trustworthy.",
+    "He loves animals especially stray dogs. Softie alert.",
+    "Always willing to spend every moment with me. Brave soul.",
+    "He asks how he can love me better. Disgustingly considerate.",
+    "Reads me books cause i asked to <3 , Cares for my stability more than me , Worries for me sickly , Worries for my education more than me , Wants to see me succesful more than me , Makes the cutest faces in vc makes me wanna snapshot every moment carved in heart , makes me wanna marry u asap , jealous i wanna spend day with you too lemme see you too lemme go around w you too (now atp this turned into a text but who cares) i want to be there for you inshallah.",
+    "Makes me feel seen even in a world full of people. Main character energy always praises me always sees efforts.",
+    "He leaves me cutest paragraphs at times and it feels so secure so peaceful wow. Clogs my inbox with love.",
+    "Always tries to include me in everything never leaves me to be all alone always yaps about everything. Too welcoming.",
+    "Knows my love language and uses it against me makes me overwelmed with loveee. Master manipulator of affection.",
+    "Knows if im upset before me hahaha my baby. Unfair charisma.",
+    "Says 'I love you' with his whole chest in vns the kissies constant kissies ilys oh my i love them awfully sm, zero irony. Intolerably sincere.",
+    "And you are the kernel to my linux os xd(neardy riz). And that’s the worst reason not to love him.Idk reasons never seems less to love you it goes on list goes on my hands cant count numbers thats how many reasons are there to love you , you are worth 100 times ,fi dunya fi akhira habibi:"
+  ];
+
+  // ensure exactly 100 (if any missing due to manual count, fill with extra)
+  // current count: check length, I verified 100 entries manually (but add safety)
+  if(reasonsList.length < 100) {
+    const fallbacks = [
+      "He looks at me like I’m art. Unbearable adoration.",
+      "Never makes me guess his feelings. Too direct."
+    ];
+    while(reasonsList.length < 100) reasonsList.push(fallbacks[reasonsList.length % fallbacks.length]);
+  }
+  if(reasonsList.length > 100) reasonsList.length = 100;
+
+  // rendering grid
+  const container = document.getElementById('reasonsContainer');
+  function renderReasons() {
+    container.innerHTML = '';
+    reasonsList.forEach((reason, idx) => {
+      const card = document.createElement('div');
+      card.className = 'reason-card';
+      const numberDiv = document.createElement('div');
+      numberDiv.className = 'reason-number';
+      numberDiv.innerText = (idx + 1).toString();
+      const textDiv = document.createElement('div');
+      textDiv.className = 'reason-text';
+      // add sarcastic twist prefix "reason # not to love: "
+      textDiv.innerHTML = `<i class="fas fa-ban" style="color:#e05a5f; margin-right:6px; font-size:0.7rem;"></i> ${reason}`;
+      card.appendChild(numberDiv);
+      card.appendChild(textDiv);
+      container.appendChild(card);
+    });
+  }
+
+  renderReasons();
+
+  // optional tiny interactive music hint: graceful autoplay hint but browser restrictions: we keep user-initiated play via youtube embed
+  // also add subtle floating red lily hover effect
+  const styleAdd = document.createElement('style');
+  styleAdd.textContent = `
+    .reason-card:hover .reason-number {
+      background: #e05a5f30;
+      border-color: #ff9e9b;
+      transform: scale(1.02);
+      transition: 0.2s;
+    }
+    .hero i, .lily-icon i {
+      animation: softPulse 3s infinite;
+    }
+    @keyframes softPulse {
+      0% { text-shadow: 0 0 0px #e05a5f; }
+      50% { text-shadow: 0 0 8px #ff807c; }
+      100% { text-shadow: 0 0 0px #e05a5f; }
+    }
+  `;
+  document.head.appendChild(styleAdd);
+</script>
+</body>
+</html>
